@@ -1,0 +1,17 @@
+DLP_ID,stage,outcomes,PFS_time,PFS_code,Induction_quad,MRD_any_1stL,sample_exposure_to_platium,sample_exposure_to_mel
+80291,NDMM,favorable,6.46,0,DKRd,neg,no,no
+89588,NDMM,favorable,3.4,0,DKRd,neg,,
+55893,NDMM,favorable,5.4,0,KRD,neg,no,no
+68728,NDMM,favorable,7,0,KRD,pos,no,no
+99952,NDMM,favorable,5.53,0,DKRd,neg,no,no
+49517,NDMM,favorable,3.9,0,VRD,neg,no,no
+81228,NDMM,favorable,7.17,0,DKRd,pos,no,no
+93808,NDMM,missing,1.95,0,DKRd,pos,no,no
+P01-066,,missing,,,,,no,no
+10354_643007,NDMM,poor,1.4,1,DVRd,neg,no,no
+80408,RRMM,poor,,,,,no,yes
+96548,NDMM,poor,1.4,1,DKRd,neg,no,no
+65228,NDMM,poor,2.8,1,KRD + ASCT,neg turn to positive,no,no
+89016,NDMM,poor,1.5,1,KRD,pos,no,no
+52914,RRMM,poor,,,,,yes,yes
+80108,SMM,,11,0,,,no,no

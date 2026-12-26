@@ -1,0 +1,166 @@
+labels:
+  '110354':
+    clone_0: 0
+  '49517':
+    clone_0: 1
+    clone_1: 2
+    internal_0: 0
+  '52914':
+    clone_0: 0
+  '55893':
+    clone_0: 0
+  '65228':
+    clone_0: 1
+    clone_1: 3
+    clone_2: 2
+    internal_0: 0
+  '68728':
+    clone_0: 2
+    clone_1: 3
+    clone_2: 4
+    clone_3: 5
+    internal_0: 0
+    internal_1: 1
+  '80108':
+    clone_0: 0
+  '80291':
+    clone_0: 2
+    clone_2: 4
+    internal_0: 0
+    internal_1: 1
+    internal_2: 3
+  '80408':
+    clone_0: 0
+  '81228':
+    clone_0: 2
+    clone_1: 1
+    clone_2: 3
+    internal_0: 0
+  '89016':
+    clone_0: 4
+    clone_2: 3
+    clone_3: 2
+    internal_0: 0
+    internal_1: 1
+  '89588':
+    clone_0: 0
+  '93808':
+    clone_0: 2
+    clone_1: 4
+    clone_2: 3
+    clone_3: 5
+    internal_0: 0
+    internal_1: 1
+  '96548':
+    clone_0: 2
+    clone_2: 3
+    clone_3: 1
+    internal_0: 0
+  '99952':
+    clone_0: 4
+    clone_1: 3
+    clone_3: 2
+    internal_0: 0
+    internal_1: 1
+  MAYO_001:
+    clone_0: 3
+    clone_1: 2
+    clone_3: 4
+    internal_0: 0
+    internal_1: 1
+  MAYO_002:
+    clone_0: 0
+  MAYO_003:
+    clone_1: 2
+    clone_3: 3
+    internal_00:
+    - 0
+    - 1
+    internal_1: 4
+  MAYO_004:
+    clone_0: 2
+    clone_1: 4
+    clone_2: 1
+    clone_3: 3
+    internal_1: 0
+  MAYO_007:
+    clone_0: 1
+    clone_1: 2
+    clone_2: 3
+    internal_0: 0
+  MAYO_009:
+    clone_0: 0
+  P01-066:
+    clone_0: 3
+    clone_2: 4
+    clone_3: 5
+    internal_0: 0
+    internal_1: 1
+    internal_2: 2
+trees:
+  '110354': '(clone_0:486.00000,clone_1:0.00000)internal_0:0.00000;
+
+    '
+  '49517': '(clone_0:117.00000,clone_1:46.00000)internal_0:669.00000;
+
+    '
+  '52914': 'clone_0:6896.00000;
+
+    '
+  '55893': 'clone_0:1645.00000;
+
+    '
+  '65228': '(clone_0:272.00000,clone_2:10.00000,clone_1:71.00000)internal_0:731.00000;
+
+    '
+  '68728': '((clone_0:1387.00000,clone_2:186.00000,clone_3:57.00000)internal_1:202.00000,clone_1:1582.00000)internal_0:1311.00000;
+
+    '
+  '80108': 'clone_0:322.00000;
+
+    '
+  '80291': '((clone_0:388.00000,clone_1:0.00000)internal_1:1138.00000,(clone_3:0.00000,clone_4:0.00000)internal_2:281.00000,clone_2:169.00000,clone_5:0.00000)internal_0:2353.00000;
+
+    '
+  '80408': 'clone_0:5828.00000;
+
+    '
+  '81228': '(clone_0:230.00000,clone_1:120.00000,clone_2:177.00000,clone_3:0.00000,clone_4:0.00000)internal_0:3006.00000;
+
+    '
+  '89016': '((clone_0:213.00000,clone_1:0.00000,clone_2:121.00000)internal_1:952.00000,clone_3:696.00000,clone_4:0.00000)internal_0:331.00000;
+
+    '
+  '89588': 'clone_0:2329.00000;
+
+    '
+  '93808': '((clone_0:130.00000,clone_1:85.00000)internal_1:551.00000,clone_2:198.00000,clone_3:92.00000)internal_0:1746.00000;
+
+    '
+  '96548': '(clone_0:34.00000,clone_1:0.00000,clone_2:341.00000,clone_3:229.00000)internal_0:5703.00000;
+
+    '
+  '99952': '((clone_0:152.00000,clone_1:104.00000,clone_2:0.00000)internal_1:1762.00000,clone_3:642.00000,clone_4:0.00000)internal_0:717.00000;
+
+    '
+  MAYO_001: '((clone_0:147.00000,clone_2:0.00000)internal_1:815.00000,clone_1:711.00000,clone_3:7.00000,clone_4:0.00000)internal_0:1598.00000;
+
+    '
+  MAYO_002: '(clone_0:48.00000,clone_1:0.00000)internal_0:0.00000;
+
+    '
+  MAYO_003: '(((clone_0:0.00000,clone_2:0.00000)internal_1:458.00000,clone_1:726.00000,clone_3:36.00000)internal_00:613.00000,clone_4:0.00000)internal_0:0.00000;
+
+    '
+  MAYO_004: '((clone_0:1817.00000,clone_1:945.00000)internal_1:1174.00000,clone_5:0.00000,clone_4:0.00000,clone_2:1853.00000,clone_3:736.00000)internal_0:0.00000;
+
+    '
+  MAYO_007: '(clone_0:544.00000,clone_1:193.00000,clone_2:115.00000,clone_3:0.00000,clone_4:0.00000)internal_0:1802.00000;
+
+    '
+  MAYO_009: '(clone_0:337.00000,clone_1:0.00000)internal_0:0.00000;
+
+    '
+  P01-066: '(((clone_0:251.00000,clone_1:0.00000)internal_2:629.00000,clone_2:244.00000)internal_1:845.00000,clone_3:195.00000)internal_0:1196.00000;
+
+    '

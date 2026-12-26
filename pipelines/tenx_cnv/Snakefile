@@ -1,0 +1,76 @@
+
+configfile: 'config.yaml'
+
+import pandas as pd
+import numpy as np
+
+if 'analysis_repo' not in config:
+    config['analysis_repo'] = os.path.realpath(os.path.join(workflow.basedir, '../..'))
+
+if 'output_directory' not in config:
+    config['output_directory'] = os.path.join(os.environ['MMDLP_PROJECT_DIR'], 'data/tenx_cnv')
+
+if 'temp_directory' not in config:
+    config['temp_directory'] = os.path.join(os.environ['MMDLP_PROJECT_DIR'], 'temp/tenx_cnv')
+
+# Read variables from config file
+analysis_repo = config['analysis_repo']  
+output_directory = config['output_directory']
+temp_directory = config['temp_directory']
+
+# Annotation files
+s_phase_thresholds_csv = os.path.join(analysis_repo, 'annotation/bahlis_10x_cnv/s_phase_thresholds.csv')
+normal_thresholds_csv = os.path.join(analysis_repo, 'annotation/bahlis_10x_cnv/normal_thresholds.csv')
+noisy_ploidy_thresholds_csv = os.path.join(analysis_repo, 'annotation/bahlis_10x_cnv/noisy_ploidy_thresholds.csv')
+qc_training_csv = os.path.join(analysis_repo, 'annotation/tenx_qc/training_data/training_data.csv')
+rt_bigwig_filename = config['rt_bigwig_filename']
+
+python_bin = config.get('python_bin', 'python')
+scripts_dir = os.path.join(analysis_repo, 'pipelines/tenx_cnv/bin')
+
+bahlis_sample_metadata = pd.read_csv(os.path.join(config['analysis_repo'], 'metadata/tables/bahlis_sample_metadata.csv'))
+avet_loiseau_sample_metadata = pd.read_csv(os.path.join(config['analysis_repo'], 'metadata/tables/avet_loiseau_sample_metadata.csv'))
+
+bahlis_patient_metadata = pd.read_csv(os.path.join(config['analysis_repo'], 'metadata/tables/bahlis_patient_metadata.csv'))
+avet_loiseau_patient_metadata = pd.read_csv(os.path.join(config['analysis_repo'], 'metadata/tables/avet_loiseau_patient_metadata.csv'))
+
+sample_metadata = pd.concat([
+    bahlis_sample_metadata.assign(study='bahlis'),
+    avet_loiseau_sample_metadata.assign(study='avet_loiseau'),
+], ignore_index=True)
+patient_metadata = pd.concat([
+    bahlis_patient_metadata.assign(study='bahlis'),
+    avet_loiseau_patient_metadata.assign(study='avet_loiseau'),
+], ignore_index=True)
+
+sample_metadata = sample_metadata.merge(patient_metadata[['patient_id', 'sex']].drop_duplicates(), how='left')
+assert sample_metadata.notnull().any().any()
+
+filtered_patients = []
+sample_metadata = sample_metadata[~sample_metadata['patient_id'].isin(filtered_patients)]
+patient_metadata = patient_metadata[~patient_metadata['patient_id'].isin(filtered_patients)]
+
+filtered_datasets = [
+    'GSM7073178_P2029',
+]
+sample_metadata = sample_metadata[~sample_metadata['dataset_id'].isin(filtered_datasets)]
+patient_metadata = patient_metadata.merge(sample_metadata[['patient_id']].drop_duplicates())
+
+# patient_ids = [
+#     'MM-11',
+# ]
+
+# sample_metadata = sample_metadata[sample_metadata['patient_id'].isin(patient_ids)]
+# patient_metadata = patient_metadata[patient_metadata['patient_id'].isin(patient_ids)]
+
+patient_ids = patient_metadata['patient_id'].values
+patient_studies = patient_metadata['study'].values
+
+dataset_ids = sample_metadata['dataset_id'].values
+dataset_studies = sample_metadata['study'].values
+
+include: "rules/generate_anndatas.smk"
+include: "rules/mspcf.smk"
+include: "rules/medicc2.smk"
+include: "rules/njtree.smk"
+include: "rules/wgd_candidates.smk"

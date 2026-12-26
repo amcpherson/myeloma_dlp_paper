@@ -1,0 +1,39 @@
+# Configuration for the DLP pipeline. Copy this file, fill in the paths, and pass it with
+#   snakemake --configfile config/<your copy>.yaml
+#
+# analysis_repo, output_directory, temp_directory and reference_directory default to this
+# repository, $MMDLP_PROJECT_DIR, $MMDLP_PROJECT_DIR/temp/dlp and $REFERENCE_DIR. Every
+# parameter not listed here takes the default given in Snakefile or the rule files, which
+# are the values used for the paper.
+
+log_dir: "logs/"
+
+# Replication timing for GC/RT correction: ENCODE UW Repli-seq, MCF-7 wave signal (hg19),
+# wgEncodeUwRepliSeqMcf7WaveSignalRep1.bigWig from UCSC
+rt_bigwig_filename: ''
+
+# Not used by any rule, but read by Snakefile
+image_features_dir: ''
+
+# Mappability and blacklist for SV filtering: UCSC wgEncodeCrgMapabilityAlign50mer.bigWig
+# and hg19-blacklist.v2.bed.gz (Boyle lab ENCODE blacklist v2)
+mappability_bw: ''
+blacklist_bed: ''
+
+# $REFERENCE_DIR (or reference_directory) must hold grch37/GRCh37-lite.fa and
+# grch37/Homo_sapiens.GRCh37.73.gtf
+
+# Tools. Each defaults to the name on PATH.
+python_bin: 'python'                  # an environment with requirements.txt and pysrc installed
+python_sbmclone_bin: 'python'         # an environment with SBMClone
+phertilizer_bin: 'phertilizer'
+phertilizer_path: ''
+hmmcopy_utils_bin: 'hmmcopy_utils'    # from mondrian_utils
+igcaller_python_bin: 'python'         # an environment with IgCaller's requirements
+igcaller_script: 'IgCaller'           # path to the IgCaller script
+r_packages_dir: ''                    # R library mounted into the rocker image (mmsig, MutationalPatterns)
+
+# Containers, run with docker or singularity
+# rocker_img: 'amcpherson/rocker-custom:latest'
+# medicc2_img: 'amcpherson/medicc2:latest'
+# jabba_img: 'mskilab/jabba:latest'

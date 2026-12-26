@@ -1,0 +1,61 @@
+# CN heatmaps placed in the figure panels; read by cn_heatmaps.py.
+#
+# One entry per output SVG. `kind` picks the plot:
+#   cell_cn_matrix   one row per cell: total CN, allele-specific CN, clone
+#   cell_tcn_matrix  one row per cell: total CN, clone; drawn at the panel's size
+#   clone_cn_matrix  one row per clone (median over its cells), same columns
+#   snv_vaf_matrix   pseudobulk SNV VAF per clone
+# `output` is relative to the repo root. Panels are from figures/panels/README.md.
+#
+# cell_cn_matrix entries can also set `figsize` (inches), and `font_size`,
+# `tick_length`, `tick_pad` and `line_width` (points). Fig 1A's are measured on Figure_1_figure_overview.ai,
+# where each heatmap is 144.1 x 90.4 pt with 5 pt text, so that the SVG goes
+# into the panel at 100%. snv_vaf_matrix is always drawn at the size and in the
+# layout of Fig 1A.
+
+heatmaps:
+  - kind: cell_cn_matrix
+    patient_id: '99952'
+    output: figures/overview/cn_matrix_99952.svg          # Fig 1
+    figsize: [5.4025, 1.6313]
+    font_size: 5
+    tick_length: 1.9
+    tick_pad: 1
+    line_width: 0.3
+  - kind: snv_vaf_matrix
+    patient_id: '99952'
+    output: figures/overview/snv_matrix_99952.svg         # Fig 1
+  - kind: cell_cn_matrix
+    patient_id: '68728'
+    output: figures/overview/cn_matrix_68728.svg          # Fig 2
+  # Sizes in points, measured on panel C of Figure_2_figure_evol_sigs.ai:
+  # heatmap [width, height], clone column [gap from the heatmap, width]
+  - kind: cell_tcn_matrix
+    patient_id: '96548'
+    output: figures/overview/tcn_matrix_96548.svg         # Fig 2C
+    heatmap_pt: [202.68, 83.47]
+    clone_bar_pt: [7.81, 5.07]
+  - kind: cell_cn_matrix
+    patient_id: MAYO_001
+    output: figures/overview/cn_matrix_MAYO_001.svg       # Fig 4
+  - kind: cell_cn_matrix
+    patient_id: MAYO_003
+    output: figures/overview/cn_matrix_MAYO_003.svg       # Supp Fig 7
+  - kind: clone_cn_matrix
+    patient_id: MAYO_003
+    output: figures/mayo_003/cn_matrix_clones_MAYO_003.svg  # Fig 4E
+  - kind: cell_cn_matrix
+    patient_id: MAYO_004
+    output: figures/overview/cn_matrix_MAYO_004.svg       # Fig 4
+  - kind: cell_cn_matrix
+    patient_id: MAYO_007
+    output: figures/overview/cn_matrix_MAYO_007.svg       # Fig 4
+  - kind: cell_cn_matrix
+    patient_id: '52914'
+    output: figures/overview/cn_matrix_52914.svg          # Fig 5
+  - kind: clone_cn_matrix
+    patient_id: '89016'
+    output: figures/multiallele/cn_matrix_89016.svg       # Fig 5
+  - kind: cell_cn_matrix
+    patient_id: '65228'
+    output: figures/overview/cn_matrix_65228.svg          # Fig 7

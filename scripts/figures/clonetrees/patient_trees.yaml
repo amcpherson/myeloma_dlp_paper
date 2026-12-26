@@ -1,0 +1,77 @@
+# Single-patient signature trees placed in the figure panels; read by patient_trees.py.
+#
+# One entry per output SVG. `output` is
+# relative to the repo root. `legend` places the Signatures and Fraction Cells
+# legends:
+#   right            beside the tree, right of the axes (the default)
+#   [x, y]           inside the axes, top left corner of the Signatures legend
+#                    in points from the axes' top left corner
+#   none             no legends
+# The scale defaults to that of the Fig 4H tree (8.69 pt per clone, 0.033 pt
+# per SNV, 6 pt text); `pt_per_clone`, `pt_per_snv`, `font_size` and
+# `leaf_font_size` override it. `leaf_radius_pt` is the leaf circle radius in
+# points of a clone with all the cells; without it circles use the Fig 4H
+# sizing, which is larger than the panel trees. 7.2 is measured on panels C
+# and D; F was stretched 1.46x vertically, so 10.4.
+# `branch_color` draws every branch in one colour instead of by signature, and
+# leaves out the Signatures legend. `bar_width_pt` is the branch width (half
+# of `pt_per_clone` by default) and `line_scale` scales the line widths.
+# `leaf_style: outline` draws the circles as black outlines (the Fig 2 trees)
+# instead of filling them with the clone colours. `axis_height_pt` sets the
+# height of the SNV axis in place of `pt_per_snv`, and `snv_tick_step` the
+# tick spacing (500). `font` sets the font family and `ylabel` the axis
+# label (#SNVs).
+# The Fig 4 values below are measured on the panels of
+# Figure_4_figure_smm_mgus.ai (tick label spacing and leaf label spacing).
+# 99952 replaces 68728 in Fig 1A and fills the same axes, 96.9 x 122.1 pt,
+# measured on Figure_1_figure_overview.ai.
+
+trees:
+  - patient_id: '99952'
+    output: figures/clonetrees/tree_99952.svg         # Fig 1A
+    pt_per_clone: 24.23
+    pt_per_snv: 0.04045
+    font_size: 7
+    leaf_radius_pt: 20
+    bar_width_pt: 6.92
+    branch_color: '#b7bdd0'
+    line_scale: 0.77
+    legend: [91.5, -2]
+  # Measured on panel D of Figure_2_figure_evol_sigs.ai. Its circles were
+  # stretched 1.22x horizontally; 5.3 gives round ones of the same area.
+  - patient_id: '96548'
+    output: figures/clonetrees/tree_96548.svg         # Fig 2D
+    legend: none
+    pt_per_clone: 10.98
+    axis_height_pt: 96.27
+    snv_tick_step: 1000
+    font: Arial
+    font_size: 7
+    line_scale: 0.57
+    leaf_radius_pt: 5.3
+    leaf_style: outline
+    ylabel: SNVs
+  - patient_id: MAYO_001
+    output: figures/clonetrees/tree_MAYO_001.svg      # Fig 4C
+    pt_per_clone: 9.58
+    pt_per_snv: 0.0374
+    font_size: 7
+    leaf_font_size: 4.8
+    leaf_radius_pt: 7.2
+  - patient_id: MAYO_007
+    output: figures/clonetrees/tree_MAYO_007.svg      # Fig 4D
+    pt_per_clone: 9.4
+    pt_per_snv: 0.0392
+    font_size: 7
+    leaf_font_size: 4.8
+    leaf_radius_pt: 7.2
+  - patient_id: MAYO_003
+    output: figures/clonetrees/tree_MAYO_003.svg      # Fig 4F
+    pt_per_clone: 9.55
+    pt_per_snv: 0.054
+    font_size: 7
+    leaf_font_size: 4.8
+    leaf_radius_pt: 10.4
+  - patient_id: MAYO_004
+    output: figures/clonetrees/tree_MAYO_004.svg      # Fig 4H
+    legend: [29.5, 56.8]

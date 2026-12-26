@@ -1,0 +1,120 @@
+
+
+import pandas as pd
+import numpy as np
+
+if 'analysis_repo' not in config:
+    config['analysis_repo'] = os.path.realpath(os.path.join(workflow.basedir, '../..'))
+
+if 'reference_directory' not in config:
+    config['reference_directory'] = os.environ['REFERENCE_DIR']
+
+if 'output_directory' not in config:
+    config['output_directory'] = os.environ['MMDLP_PROJECT_DIR']
+
+if 'temp_directory' not in config:
+    config['temp_directory'] = os.path.join(os.environ['MMDLP_PROJECT_DIR'], 'temp/dlp')
+
+cosmic_ref = config.get('cosmic_ref', config['analysis_repo'] + '/reference/COSMIC_v3.4_SBS_GRCh37.txt')
+
+clinical_data = pd.read_csv(os.path.join(config['analysis_repo'], 'metadata/tables/clinical_data.csv')).dropna(how='all').set_index('DLP_ID')
+
+rocker_img = config.get('rocker_img', 'amcpherson/rocker-custom:latest')
+python_bin = config.get('python_bin', 'python')
+jupytext_bin = config.get('jupytext_bin', 'jupytext')
+
+phertilizer_bin = config.get('phertilizer_bin', 'phertilizer')
+phertilizer_path = config.get('phertilizer_path', '')
+
+python_sbmclone_bin = config.get('python_sbmclone_bin', 'python')
+sbmclone_max_blocks = config.get('sbmclone_max_blocks', 10)
+sbmclone_restarts = config.get('sbmclone_restarts', 10)
+phertilizer_seed = config.get('phertilizer_seed', 0)
+phertilizer_restarts = config.get('phertilizer_restarts', 10)
+
+reassignment_max_ploidy = config.get('reassignment_max_ploidy', 3)
+reassignment_min_cn_improvement = config.get('reassignment_min_cn_improvement', 0.5)
+reassignment_cn_fuzzy_range = config.get('reassignment_cn_fuzzy_range', 0.1)
+
+svfilter_min_copy_changepoint = config.get('svfilter_min_copy_changepoint', 1)
+svfilter_min_unique_reads = config.get('svfilter_min_unique_reads', 3)
+
+snv_clustering_zero_density = config.get('snv_clustering_zero_density', 0.0001)
+snv_clustering_min_nonzero_density = config.get('snv_clustering_min_nonzero_density', 0.01)
+
+r_packages_dir = config.get('r_packages_dir', '')
+
+# Parameters for filtering SNVs
+max_loh_allowed = config.get('max_loh_allowed', 0.05)
+min_alt_reads = config.get('min_alt_reads', 0)
+min_TLOD = config.get('min_TLOD', 0)
+min_VAF = config.get('min_VAF', 0)
+
+# Read variables from config file
+analysis_repo = config['analysis_repo']  
+output_directory = config['output_directory']
+temp_directory = config['temp_directory']
+image_features_dir = config['image_features_dir']
+
+# Reference files
+gtf_filename = os.path.join(config['reference_directory'], 'grch37/Homo_sapiens.GRCh37.73.gtf')
+genome_fasta_filename = os.path.join(config['reference_directory'], 'grch37/GRCh37-lite.fa')
+rt_bigwig_filename = config['rt_bigwig_filename']
+
+# Metadata
+patient_info_filename = os.path.join(analysis_repo, 'metadata/tables/patient_info.csv')
+patient_info = pd.read_csv(patient_info_filename)
+
+# Annotation files
+s_phase_thresholds_csv = os.path.join(analysis_repo, 'annotation/dlp/s_phase_thresholds.csv')
+normal_thresholds_csv = os.path.join(analysis_repo, 'annotation/dlp/normal_thresholds.csv')
+noisy_ploidy_thresholds_csv = os.path.join(analysis_repo, 'annotation/dlp/noisy_ploidy_thresholds.csv')
+ploidy_outliers_csv = os.path.join(analysis_repo, 'annotation/dlp/ploidy_outliers.csv')
+segment_length_threshold_csv = os.path.join(analysis_repo, 'annotation/dlp/segment_length_threshold.csv')
+
+signals_table = os.path.join(analysis_repo, 'pipelines/dlp/inputs/signals_table.csv')
+hmmcopy_table = os.path.join(analysis_repo, 'pipelines/dlp/inputs/hmmcopy_table.csv')
+sbmclone_table = os.path.join(analysis_repo, 'pipelines/dlp/inputs/sbmclone_table.csv')
+bams_table = os.path.join(analysis_repo, 'pipelines/dlp/inputs/bams_table.csv')
+snv_table = os.path.join(analysis_repo, 'pipelines/dlp/inputs/snv_table.csv')
+
+signals_info = pd.read_csv(signals_table)
+hmmcopy_info = pd.read_csv(hmmcopy_table)
+sbmclone_info = pd.read_csv(sbmclone_table)
+bams_info = pd.read_csv(bams_table)
+snv_info = pd.read_csv(snv_table)
+
+patient_ids = list(signals_info['isabl_patient_id'].values)
+
+# # patient_ids = ['81228', 'MAYO_007', 'P01-066', '89016']
+# patient_ids = ['MAYO_004']
+# hmmcopy_info = hmmcopy_info[hmmcopy_info['isabl_patient_id'].isin(patient_ids)]
+
+assert(len(patient_ids) == len(np.unique(patient_ids)))
+print(patient_ids)
+
+aliquot_patient_ids = hmmcopy_info['isabl_patient_id'].values
+aliquot_ids = hmmcopy_info['isabl_aliquot_id'].values
+assert(len(aliquot_ids) == len(np.unique(aliquot_ids)))
+
+hmmcopy_patient_ids = hmmcopy_info['isabl_patient_id'].unique()
+
+scripts_dir = os.path.join(analysis_repo, 'pipelines/dlp/bin')
+
+
+include: "rules/raw_anndatas.smk"
+include: "rules/generate_anndatas.smk"
+include: "rules/sbmclone.smk"
+include: "rules/phertilizer.smk"
+include: "rules/njtree.smk"
+include: "rules/medicc_clusters.smk"
+include: "rules/trios.smk"
+include: "rules/cohort_cn_events.smk"
+include: "rules/clonecellevents.smk"
+include: "rules/igcaller.smk"
+include: "rules/mmsig.smk"
+include: "rules/highres.smk"
+include: "rules/reassign_cells.smk"
+include: "rules/svs.smk"
+include: "rules/recluster_snvs.smk"
+include: "rules/jabba.smk"

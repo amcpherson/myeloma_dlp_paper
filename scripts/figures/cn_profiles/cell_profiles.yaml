@@ -1,0 +1,48 @@
+# Single-cell CN profiles placed in the figure panels; read by cell_profiles.py.
+#
+# One entry per output SVG. Each plots one cell's total CN (top row) over its
+# allele-specific CN (bottom row), one column per chromosome in `chromosomes`.
+# `output` is relative to the repo root. Panels are from figures/panels/README.md.
+
+cell_profiles:
+  # Supp Fig 7: MAYO_003 cells from each timepoint, chromosomes 1 and 13.
+  - patient_id: MAYO_003
+    cell_id: BM057011SC001-130067A-R14-C35
+    chromosomes: ['1', '13']
+    title: BM057011SC001-130067A-R14-C35 (2011)
+    output: figures/mayo_003/cell_2011_BM057011SC001-130067A-R14-C35_ascn.svg
+  - patient_id: MAYO_003
+    cell_id: BM057011SC001-130067A-R19-C34
+    chromosomes: ['1', '13']
+    title: BM057011SC001-130067A-R19-C34 (2011)
+    output: figures/mayo_003/cell_2011_BM057011SC001-130067A-R19-C34_ascn.svg
+  - patient_id: MAYO_003
+    cell_id: BM058466SC005-130335A-R42-C28
+    chromosomes: ['1', '13']
+    title: BM058466SC005-130335A-R42-C28 (2016)
+    output: figures/mayo_003/cell_2016_BM058466SC005-130335A-R42-C28_ascn.svg
+  - patient_id: MAYO_003
+    cell_id: BM058466SC005-130335A-R48-C26
+    chromosomes: ['1', '13']
+    title: BM058466SC005-130335A-R48-C26 (2016)
+    output: figures/mayo_003/cell_2016_BM058466SC005-130335A-R48-C26_ascn.svg
+  - patient_id: MAYO_003
+    cell_id: BM058466SC005-130335A-R61-C15
+    chromosomes: ['1', '13']
+    title: BM058466SC005-130335A-R61-C15 (2016)
+    output: figures/mayo_003/cell_2016_BM058466SC005-130335A-R61-C15_ascn.svg
+  - patient_id: MAYO_003
+    cell_id: BM058466SC005-130335A-R62-C23
+    chromosomes: ['1', '13']
+    title: BM058466SC005-130335A-R62-C23 (2016)
+    output: figures/mayo_003/cell_2016_BM058466SC005-130335A-R62-C23_ascn.svg
+  - patient_id: MAYO_003
+    cell_id: BM065494SC002-154209C-R13-C14
+    chromosomes: ['1', '13']
+    title: BM065494SC002-154209C-R13-C14 (2019)
+    output: figures/mayo_003/cell_2019_BM065494SC002-154209C-R13-C14_ascn.svg
+  - patient_id: MAYO_003
+    cell_id: BM065494SC002-154209C-R24-C30
+    chromosomes: ['1', '13']
+    title: BM065494SC002-154209C-R24-C30 (2019)
+    output: figures/mayo_003/cell_2019_BM065494SC002-154209C-R24-C30_ascn.svg

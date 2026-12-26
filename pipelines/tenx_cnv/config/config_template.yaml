@@ -1,0 +1,13 @@
+# Configuration for the 10x scCNV pipeline. Snakefile reads config.yaml from the working
+# directory: copy this file to pipelines/tenx_cnv/config.yaml and fill in the paths.
+#
+# output_directory and temp_directory default to $MMDLP_PROJECT_DIR/data/tenx_cnv and
+# $MMDLP_PROJECT_DIR/temp/tenx_cnv.
+
+log_dir: "logs/"
+
+# an environment with requirements.txt and pysrc installed
+python_bin: 'python'
+
+# Replication timing for GC/RT correction, GRCh38: GM12878_hg38_smoothed.bigWig
+rt_bigwig_filename: ''

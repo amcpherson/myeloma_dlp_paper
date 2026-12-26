@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# Outputs written by the scripts
+/figures/
+/docs/manuscript_values.md
+/tables/manuscript_values.csv
